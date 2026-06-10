@@ -6,6 +6,7 @@ import type {
   Track,
   TrackType,
 } from "./types";
+import { createId } from "./id";
 
 export const DEFAULT_SETTINGS: ProjectSettings = {
   aspectRatio: "9:16",
@@ -16,7 +17,7 @@ export const DEFAULT_SETTINGS: ProjectSettings = {
 };
 
 export function createEmptyProject(name = "Untitled cut"): ProjectState {
-  const id = crypto.randomUUID();
+  const id = createId();
   const now = new Date().toISOString();
   return {
     id,
@@ -43,14 +44,14 @@ export function createTrack(
   order: number,
 ): Track {
   return {
-    id: crypto.randomUUID(),
-    projectId,
-    type,
-    name,
-    order,
-    visible: true,
-    clips: [],
-  };
+			id: createId(),
+			projectId,
+			type,
+			name,
+			order,
+			visible: true,
+			clips: [],
+		};
 }
 
 export function createClipFromAsset(
@@ -63,44 +64,44 @@ export function createClipFromAsset(
     asset.duration ?? (asset.type === "image" ? 5 : 8),
   );
   return {
-    id: crypto.randomUUID(),
-    trackId,
-    assetId: asset.id,
-    type: asset.type,
-    name: asset.name,
-    start: Math.max(0, start),
-    duration,
-    sourceStart: 0,
-    sourceEnd: duration,
-    transform: { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 },
-    audio:
-      asset.type === "audio" || asset.type === "video"
-        ? { volume: 1, muted: false, fadeIn: 0, fadeOut: 0 }
-        : undefined,
-    effects: [],
-    animation: { keyframes: [] },
-  };
+			id: createId(),
+			trackId,
+			assetId: asset.id,
+			type: asset.type,
+			name: asset.name,
+			start: Math.max(0, start),
+			duration,
+			sourceStart: 0,
+			sourceEnd: duration,
+			transform: { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 },
+			audio:
+				asset.type === "audio" || asset.type === "video"
+					? { volume: 1, muted: false, fadeIn: 0, fadeOut: 0 }
+					: undefined,
+			effects: [],
+			animation: { keyframes: [] },
+		};
 }
 
 export function createTextClip(trackId: string, start = 0): Clip {
   return {
-    id: crypto.randomUUID(),
-    trackId,
-    type: "text",
-    name: "New title",
-    start,
-    duration: 3,
-    transform: { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 },
-    text: {
-      value: "Make the moment count",
-      fontFamily: "Manrope",
-      fontSize: 72,
-      color: "#ffffff",
-      fontWeight: "bold",
-      align: "center",
-      shadow: true,
-    },
-    effects: [],
-    animation: { keyframes: [] },
-  };
+			id: createId(),
+			trackId,
+			type: "text",
+			name: "New title",
+			start,
+			duration: 3,
+			transform: { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 },
+			text: {
+				value: "Make the moment count",
+				fontFamily: "Manrope",
+				fontSize: 72,
+				color: "#ffffff",
+				fontWeight: "bold",
+				align: "center",
+				shadow: true,
+			},
+			effects: [],
+			animation: { keyframes: [] },
+		};
 }

@@ -8,12 +8,13 @@ import type {
   TrackType,
 } from "@clipforge/shared";
 import {
-  createClipFromAsset,
-  createTextClip,
-  createTrack,
-  getProjectDuration,
-  moveClip,
-  splitClipAtTime,
+	createClipFromAsset,
+	createTextClip,
+	createTrack,
+	createId,
+	getProjectDuration,
+	moveClip,
+	splitClipAtTime,
 } from "@clipforge/shared";
 import { create } from "zustand";
 
@@ -331,21 +332,21 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
       if (!project || !id) return state;
       let duplicate: Clip | undefined;
       const tracks = project.tracks.map((track) => ({
-        ...track,
-        clips: track.clips.flatMap((clip) =>
-          clip.id === id
-            ? [
-                clip,
-                (duplicate = {
-                  ...clip,
-                  id: crypto.randomUUID(),
-                  start: clip.start + clip.duration + 0.15,
-                  name: `${clip.name} copy`,
-                }),
-              ]
-            : clip,
-        ),
-      }));
+							...track,
+							clips: track.clips.flatMap((clip) =>
+								clip.id === id
+									? [
+											clip,
+											(duplicate = {
+												...clip,
+												id: createId(),
+												start: clip.start + clip.duration + 0.15,
+												name: `${clip.name} copy`,
+											}),
+										]
+									: clip,
+							),
+						}));
       return {
         project: touched({ ...project, tracks }),
         selectedClipId: duplicate?.id,
@@ -400,11 +401,11 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
           ? 0
           : 1;
     get().updateClip(selectedClipId, {
-      effects: [
-        ...(clip.effects ?? []),
-        { id: crypto.randomUUID(), type, value } as ClipEffect,
-      ],
-    });
+					effects: [
+						...(clip.effects ?? []),
+						{ id: createId(), type, value } as ClipEffect,
+					],
+				});
   },
   updateEffect: (id, value) => {
     const { project, selectedClipId } = get();
@@ -435,25 +436,25 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
         ? (clip.audio?.volume ?? 1)
         : clip.transform[property];
     get().updateClip(selectedClipId, {
-      animation: {
-        keyframes: [
-          ...(clip.animation?.keyframes ?? []).filter(
-            (frame) =>
-              !(
-                frame.property === property &&
-                Math.abs(frame.time - localTime) < 0.01
-              ),
-          ),
-          {
-            id: crypto.randomUUID(),
-            time: localTime,
-            property,
-            value,
-            easing: "easeInOut",
-          },
-        ],
-      },
-    });
+					animation: {
+						keyframes: [
+							...(clip.animation?.keyframes ?? []).filter(
+								(frame) =>
+									!(
+										frame.property === property &&
+										Math.abs(frame.time - localTime) < 0.01
+									),
+							),
+							{
+								id: createId(),
+								time: localTime,
+								property,
+								value,
+								easing: "easeInOut",
+							},
+						],
+					},
+				});
   },
   applyAnimationPreset: (preset) => {
     const { project, selectedClipId } = get();
@@ -480,28 +481,28 @@ export const useEditorStore = create<EditorStore>((set, get) => ({
             ? 1
             : 1;
     get().updateClip(selectedClipId, {
-      animation: {
-        keyframes: [
-          ...(clip.animation?.keyframes ?? []).filter(
-            (f) => f.property !== property,
-          ),
-          {
-            id: crypto.randomUUID(),
-            time: 0,
-            property,
-            value: from,
-            easing: "easeInOut",
-          },
-          {
-            id: crypto.randomUUID(),
-            time: clip.duration,
-            property,
-            value: to,
-            easing: "easeInOut",
-          },
-        ],
-      },
-    });
+					animation: {
+						keyframes: [
+							...(clip.animation?.keyframes ?? []).filter(
+								(f) => f.property !== property,
+							),
+							{
+								id: createId(),
+								time: 0,
+								property,
+								value: from,
+								easing: "easeInOut",
+							},
+							{
+								id: createId(),
+								time: clip.duration,
+								property,
+								value: to,
+								easing: "easeInOut",
+							},
+						],
+					},
+				});
   },
 }));
 

@@ -1,4 +1,5 @@
 import type { Clip, ProjectState } from "./types";
+import { createId } from "./id";
 
 export const BASE_PIXELS_PER_SECOND = 48;
 
@@ -77,13 +78,13 @@ export function splitClipAtTime(
       const leftDuration = time - clip.start;
       const rightDuration = clip.duration - leftDuration;
       const right: Clip = {
-        ...clip,
-        id: crypto.randomUUID(),
-        name: `${clip.name} B`,
-        start: time,
-        duration: rightDuration,
-        sourceStart: (clip.sourceStart ?? 0) + leftDuration,
-      };
+							...clip,
+							id: createId(),
+							name: `${clip.name} B`,
+							start: time,
+							duration: rightDuration,
+							sourceStart: (clip.sourceStart ?? 0) + leftDuration,
+						};
       return {
         ...track,
         clips: track.clips.flatMap((candidate) =>
