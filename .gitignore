@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+*.log
+.DS_Store
+.vite
+coverage
+data
+apps/web/public/uploads
+apps/web/public/exports
+
